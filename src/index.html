@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>12 Words, One Free Kick: a football game that rebuilds itself</title>
+<meta name="description" content="A free-kick game in your browser. Start with what “make it realistic” gets you. Every goal unlocks one word game developers use, and the game gets better in front of you.">
+<!--SITE-->
+<link rel="canonical" href="https://hiteshdua.com/games/free-kick/">
+<meta name="robots" content="max-image-preview:large">
+<meta name="author" content="Hitesh Dua">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preload" href="a/geist.woff2" as="font" type="font/woff2" crossorigin>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Hitesh Dua">
+<meta property="og:title" content="12 Words, One Free Kick">
+<meta property="og:description" content="A football game that rebuilds itself every time you score. Play it in your browser.">
+<meta property="og:url" content="https://hiteshdua.com/games/free-kick/">
+<meta property="og:image" content="https://hiteshdua.com/games/free-kick/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The same free kick twice: box men on a flat green field, and real players in a full stadium at night">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"12 Words, One Free Kick","url":"https://hiteshdua.com/games/free-kick/","image":"https://hiteshdua.com/games/free-kick/og.jpg","description":"A browser free-kick game that starts with box men and unlocks one game-development term with every goal until it looks like a night match on TV.","genre":"Sports","gamePlatform":"Web browser","operatingSystem":"Any","applicationCategory":"Game","playMode":"SinglePlayer","isAccessibleForFree":true,"inLanguage":"en","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"subjectOf":{"@type":"SoftwareSourceCode","name":"12 Words, One Free Kick","codeRepository":"https://github.com/hiteshdua1/free-kick","license":"https://opensource.org/license/mit","programmingLanguage":["JavaScript","GLSL"]},"author":{"@type":"Person","@id":"https://hiteshdua.com/#person","name":"Hitesh Dua","url":"https://hiteshdua.com/about"}}</script>
+<!--/SITE-->
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#05070c">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<style>/*CSS*/</style>
+</head>
+<body class="intitle">
+<canvas id="picture" aria-hidden="true"></canvas>
+<canvas id="ink" role="img" aria-label="Football pitch. Draw a line from the ball to the goal to shoot. With a keyboard: arrow keys aim, A and D bend the shot, hold and release Space to kick."></canvas>
+<header class="top">
+<a class="home" href="https://hiteshdua.com/">Hitesh Dua</a>
+<div class="ic">
+<a href="https://github.com/hiteshdua1/free-kick" target="_blank" rel="noopener" aria-label="Read the code" title="Read the code"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.500 7.500 4 12l4.500 4.500M15.500 7.500 20 12l-4.500 4.500M13.300 5l-2.600 14"/></svg></a>
+<button id="wordsButton" aria-label="The twelve words" title="The twelve words"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg></button>
+<button id="soundButton" aria-label="Sound" title="Sound"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.500 9.500z"/><path class="w" d="M15.500 9a4.200 4.200 0 0 1 0 6M18.200 6.500a8 8 0 0 1 0 11"/><path class="x" d="M16 9.500l5 5M21 9.500l-5 5"/></svg></button>
+</div>
+</header>
+<div id="ticks" role="img"></div>
+<div id="cheap" aria-hidden="true">Score: 0<br>FPS: 11</div>
+<div id="score" aria-hidden="true"><span class="n">12 WORDS</span><span class="g">0</span><span class="l"></span><span class="bb">BEST <b class="b">0</b></span></div>
+<div id="result" aria-hidden="true"></div>
+<div id="card" aria-hidden="true"><div class="box"></div><p></p></div>
+<div id="labels" aria-hidden="true"></div>
+<div id="hint"></div>
+<button id="compare">Hold to see before</button>
+<div id="replay" aria-hidden="true">Replay</div>
+<div id="caption" aria-hidden="true"><b>12</b><div><b>Words</b><span>free kick, 22 metres</span></div></div>
+<main id="title">
+<div id="split" aria-hidden="true"><span class="a">“make it realistic”</span><span class="z">twelve words later</span></div>
+<div class="copy">
+<h1>Twelve words. One <i>free kick.</i></h1>
+<p>You start with the football game you get from “make it realistic”. Every goal unlocks one word real game developers use, and the game rebuilds itself around it.</p>
+<div class="row"><button class="btn p" id="play">Play</button><button class="btn s" id="skip">Skip to the finished game</button></div>
+<p class="open">Free and open source. <a href="https://github.com/hiteshdua1/free-kick" target="_blank" rel="noopener">Read the code</a></p>
+</div>
+</main>
+<aside id="words" inert aria-label="The twelve words">
+<header><h2>The twelve words</h2><button class="x" aria-label="Close">×</button></header>
+<div id="wordsNote"></div>
+<ol></ol>
+<footer><button id="allOn" hidden>Switch everything back on</button><div>Want the prompt behind each word? Comment GOAL on the reel at <a href="https://www.instagram.com/pragmaticcoder.ai/" target="_blank" rel="noopener">@pragmaticcoder.ai</a> and I’ll send all twelve. The code is <a href="https://github.com/hiteshdua1/free-kick" target="_blank" rel="noopener">open source</a>. <a href="credits.txt">Credits</a></div></footer>
+</aside>
+<section id="end" inert aria-label="Result">
+<h2></h2><p></p>
+<div class="row"><button class="btn p" id="go">Go again</button><button class="btn s" id="share">Share</button></div>
+<div id="rules"></div>
+<div class="cta">Want the prompt behind each word? Comment GOAL on the reel at <a href="https://www.instagram.com/pragmaticcoder.ai/" target="_blank" rel="noopener">@pragmaticcoder.ai</a>. The code is <a href="https://github.com/hiteshdua1/free-kick" target="_blank" rel="noopener">open source</a>. <button id="again">Start again from the first word</button></div>
+</section>
+<div id="announce" aria-live="polite"></div>
+<div id="load"><span>Building the stadium</span><div><i></i></div></div>
+<noscript><p style="position:absolute;inset:0;z-index:50;display:grid;place-content:center;padding:30px">This game needs JavaScript switched on.</p></noscript>
+<!-- Code: https://github.com/hiteshdua1/free-kick (MIT). Players, movement, sounds, fonts: see credits.txt -->
+<!--JS-->
+</body>
+</html>
