@@ -1,0 +1,26 @@
+{
+  "name": "free-kick",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A free-kick game for the browser that rebuilds itself, one game-development word per goal. Plain JavaScript and WebGL 2, no engine.",
+  "homepage": "https://hiteshdua.com/games/free-kick/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/hiteshdua1/free-kick.git"
+  },
+  "author": "Hitesh Dua (https://hiteshdua.com)",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node build.mjs --serve",
+    "build": "node build.mjs",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "esbuild": "^0.28.2",
+    "fflate": "^0.8.4"
+  }
+}
